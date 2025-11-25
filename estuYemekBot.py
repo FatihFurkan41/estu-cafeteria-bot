@@ -108,21 +108,42 @@ async def main():
         print("Haftasonu, işlem iptal.")
         return
 
+    # GitHub Secret'tan gelen stringi alıyoruz: "12345,67890"
+    ids_string = os.environ.get("TELEGRAM_CHAT_ID")
+    
+    if not ids_string:
+        print("HATA: Chat ID listesi bulunamadı.")
+        return
+
+    # Stringi virgülden bölerek listeye çevir: ['12345', '67890']
+    chat_ids = ids_string.split(',')
+
     print("Menü çekiliyor...")
-    # get_menu_data fonksiyonunu çağırmadan önce yukardaki boş yere eski kodunu yapıştırmalısın!
-    # Burada tam fonksiyon olduğunu varsayıyorum:
-    menu_text = get_menu_data()
+    menu_text = get_menu_data() 
 
     if menu_text:
         bot = Bot(token=TOKEN)
-        await bot.send_message(chat_id=CHAT_ID, text="🌞 <b>Günaydın! İşte bugünün menüsü:</b>", parse_mode='HTML')
-        await bot.send_message(chat_id=CHAT_ID, text=menu_text, parse_mode='HTML', disable_web_page_preview=True)
-        print("Mesaj gönderildi.")
+        
+        # LİSTE İÇİNDEKİ HERKES İÇİN DÖNGÜ
+        for chat_id in chat_ids:
+            # ID'nin başındaki/sonundaki olası boşlukları temizle
+            clean_id = chat_id.strip()
+            
+            try:
+                print(f"Mesaj gönderiliyor: {clean_id}")
+                await bot.send_message(chat_id=clean_id, text="🌞 <b>Günaydın! İşte bugünün menüsü:</b>", parse_mode='HTML')
+                await bot.send_message(chat_id=clean_id, text=menu_text, parse_mode='HTML', disable_web_page_preview=True)
+            except Exception as e:
+                # Bir kişiye atarken hata olsa bile (örn: seni engellemiştir),
+                # kod durmasın, diğer arkadaşına atmaya devam etsin.
+                print(f"HATA - Bu ID'ye gönderilemedi ({clean_id}): {e}")
+                
+        print("Tüm gönderimler tamamlandı.")
     else:
         print("Menü bulunamadı.")
 
 if __name__ == "__main__":
-    if not TOKEN or not CHAT_ID:
-        print("HATA: Token veya Chat ID bulunamadı.")
+    if not TOKEN:
+        print("HATA: Token bulunamadı.")
     else:
         asyncio.run(main())
