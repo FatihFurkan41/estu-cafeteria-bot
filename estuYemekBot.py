@@ -83,7 +83,7 @@ def get_menu_data():
                                 
                                 # --- FİLTRELEME ---
                                 if yemek and bugun not in str(yemek) and len(str(yemek)) > 2:
-                                    # YENİ KURAL: Eğer yemek isminde '*' varsa atla
+                                    # KURAL: Eğer yemek isminde '*' varsa atla
                                     if "*" in str(yemek):
                                         continue
                                     
@@ -93,9 +93,9 @@ def get_menu_data():
 
                             except IndexError:
                                 pass
-                        break # Tablo bitti, döngüden çık
+                        break 
                 if menu_items:
-                    break # Sayfa bitti, döngüden çık
+                    break 
 
             if menu_items:
                 for item in menu_items:
@@ -136,7 +136,7 @@ async def main():
             clean_id = chat_id.strip()
             try:
                 print(f"Mesaj gönderiliyor: {clean_id}")
-                await bot.send_message(chat_id=clean_id, text="🌞 <b>Günaydın! İşte bugünün menüsü:</b>", parse_mode='HTML')
+                # "Günaydın" mesajı buradan silindi. Sadece menü gidiyor:
                 await bot.send_message(chat_id=clean_id, text=menu_text, parse_mode='HTML', disable_web_page_preview=True)
             except Exception as e:
                 print(f"HATA - Bu ID'ye gönderilemedi ({clean_id}): {e}")
