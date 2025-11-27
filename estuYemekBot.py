@@ -78,13 +78,29 @@ def get_menu_data():
                     if target_col_index != -1:
                         for row in table:
                             try:
+                                                    # ... (Üst kısımlar aynı) ...
+                    
+                    if target_col_index != -1:
+                        for row in table:
+                            try:
                                 yemek = row[target_col_index]
+                                
+                                # Temel kontroller (Boş mu? Tarih mi? Çok mu kısa?)
                                 if yemek and bugun not in str(yemek) and len(str(yemek)) > 2:
+                                    
+                                    # --- YENİ EKLENEN FİLTRE ---
+                                    # Eğer yemek isminin içinde '*' işareti varsa bu turu atla (continue)
+                                    if "*" in str(yemek):
+                                        continue
+                                    # ---------------------------
+
                                     yemek_temiz = str(yemek).replace('\n', ' ')
                                     menu_items.append(yemek_temiz)
                             except IndexError:
                                 pass
                         break
+                    
+
                 if menu_items:
                     break
 
@@ -147,3 +163,4 @@ if __name__ == "__main__":
         print("HATA: Token bulunamadı.")
     else:
         asyncio.run(main())
+
