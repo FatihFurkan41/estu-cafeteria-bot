@@ -2,10 +2,7 @@ name: Günlük Yemek Menüsü
 
 on:
   schedule:
-    # UTC Saat dilimi kullanılır. Türkiye UTC+3'tür.
-    # Sabah 08:00'de çalışması için UTC 05:00 yazmalıyız.
-    # "0 5 * * 1-5" -> Hafta içi her gün saat 05:00 (UTC)
-    - cron: '0 7 * * 1-5'
+    - cron: '45 6 * * 1-5'
   
   # Elle tetiklemek istersen bu satır kalsın:
   workflow_dispatch:
@@ -14,9 +11,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # --- YENİ EKLENEN KISIM (ÖNEMLİ) ---
+    # Botun JSON dosyasını repoya kaydedebilmesi için yazma izni veriyoruz
+    permissions:
+      contents: write
+    # -----------------------------------
+
     steps:
       - name: Depoyu Çek (Checkout)
         uses: actions/checkout@v3
+        # --- YENİ EKLENEN KISIM ---
+        with:
+          fetch-depth: 0 # Git push yapabilmek için tüm geçmişi çekmemiz gerek
+        # --------------------------
 
       - name: Python Kur
         uses: actions/setup-python@v4
