@@ -95,7 +95,7 @@ def fetch_and_update_database():
                         # Sütun bitti, eğer tarih ve yemek bulduysak kaydet
                         if tarih_bulundu and gunluk_yemekler:
                             # Veriyi formatla
-                            menu_text = f"📅 <b>Tarih:</b> {tarih_bulundu}\n\n"
+                            menu_text = f"📅 <b>Tarih:</b> {tarih_bulundu}\n<b>Öğlen Yemeği</b>\n\n"
                             for y in gunluk_yemekler:
                                 menu_text += f"🍽 {y}\n"
                             menu_text += f"\n🔗 <a href='{full_pdf_url}'>Menü Linki</a>"
@@ -182,3 +182,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
