@@ -2,9 +2,8 @@ name: Günlük Yemek Menüsü
 
 on:
   schedule:
-    - cron: '45 6 * * 1-5'
+    - cron: '37 6 * * 1-5'
   
-  # Elle tetiklemek istersen bu satır kalsın:
   workflow_dispatch:
 
 jobs:
